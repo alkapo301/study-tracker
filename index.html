@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دفتر مطالعه</title>
+<title>دفتر مطالعه | ثبت ساعت مطالعه و تست‌های کنکور</title>
+<meta name="description" content="دفتر مطالعه: ثبت ساعت مطالعه و نتایج تست‌ها برای داوطلبان کنکور، با نمودار روند، هدف روزانه، تایمر تمرکز، نقشهٔ حرارتی و شمارش‌معکوس کنکور.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2B6E90">
+<meta property="og:title" content="دفتر مطالعه">
+<meta property="og:description" content="ثبت ساعت مطالعه و تست‌ها برای کنکور؛ نمودار روند، هدف روزانه، تایمر تمرکز و نقشهٔ حرارتی مطالعه.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -15,6 +20,7 @@
     --speed:#C0392B; --percent:#1F6FB2;
     --up:#2E8F66; --down:#C0392B;
     --panel:#F4F7F8;
+    --hm0:#E3EAEF; --hm1:#B9D2E2; --hm2:#7FA9C4; --hm3:#4A82A6; --hm4:#2B6E90;
     --shadow-1:0 1px 2px rgba(23,36,45,.05), 0 6px 18px rgba(23,36,45,.07);
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
@@ -28,6 +34,7 @@
       --speed:#E0776B; --percent:#5CA8DE;
       --up:#5FC08A; --down:#E0776B;
       --panel:#141C22;
+      --hm0:#1D262D; --hm1:#28434F; --hm2:#33596B; --hm3:#41748C; --hm4:#5FA0C4;
       --shadow-1:0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.4);
     }
   }
@@ -38,6 +45,7 @@
     --speed:#E0776B; --percent:#5CA8DE;
     --up:#5FC08A; --down:#E0776B;
     --panel:#141C22;
+    --hm0:#1D262D; --hm1:#28434F; --hm2:#33596B; --hm3:#41748C; --hm4:#5FA0C4;
     --shadow-1:0 1px 2px rgba(0,0,0,.35), 0 8px 22px rgba(0,0,0,.4);
   }
 
@@ -246,9 +254,11 @@
   .countdown-card{
     text-align:center; padding:18px 16px;
     border-inline-start:4px solid var(--dot-today); padding-inline-start:14px;
+    background:linear-gradient(140deg,var(--card) 55%,var(--rule-soft));
   }
   .countdown-days{ font-size:2.4rem; font-weight:300; letter-spacing:-.02em; color:var(--dot-today); line-height:1.1 }
   .countdown-label{ font-size:.85rem; color:var(--ink-2); margin-top:2px }
+  .countdown-date{ font-size:.72rem; color:var(--ink-3); margin-top:4px }
 
   /* ---- جمله انگیزشی ---- */
   .quote-banner{
@@ -263,6 +273,54 @@
       max-width:220px; margin:0; z-index:55;
     }
   }
+
+  .tile{ transition:transform .18s ease, box-shadow .18s ease }
+  .tile:hover{ transform:translateY(-2px); box-shadow:0 2px 4px rgba(23,36,45,.06), 0 10px 26px rgba(23,36,45,.1) }
+
+  /* ---- تایمر تمرکز ---- */
+  .timer-time{
+    font-size:2.8rem; font-weight:300; letter-spacing:-.02em; text-align:center;
+    direction:ltr; line-height:1.15; font-variant-numeric:tabular-nums;
+  }
+  .timer-chips{ display:flex; gap:8px; justify-content:center; margin:12px 0 12px; flex-wrap:wrap }
+  .timer-chips button{
+    padding:7px 14px; font-family:inherit; font-size:.8rem; cursor:pointer;
+    background:var(--rule-soft); color:var(--ink-2); border:1px solid var(--rule); border-radius:999px;
+    transition:background-color .15s ease, color .15s ease;
+  }
+  .timer-chips button:hover{ background:var(--rule); color:var(--ink) }
+  .timer-chips button.on{ background:var(--line); color:#fff; border-color:var(--line); font-weight:600 }
+  .timer-actions{ display:flex; gap:8px; justify-content:center }
+  .timer-actions .submit{ width:auto; padding:10px 24px; margin-top:0 }
+  .timer-status{ text-align:center; font-size:.78rem; color:var(--ink-3); margin:10px 0 0 }
+
+  /* ---- هدف روزانه ---- */
+  .goal-wrap{ margin-top:2px }
+  .goal-bar{ height:8px; border-radius:999px; background:var(--rule-soft); border:1px solid var(--rule); overflow:hidden }
+  .goal-fill{ height:100%; width:0%; border-radius:999px; background:var(--line); transition:width .4s ease }
+  .goal-fill.done{ background:var(--up) }
+  .goal-text{ font-size:.78rem; color:var(--ink-2); margin:7px 0 0; text-align:center }
+
+  /* ---- نقشهٔ حرارتی مطالعه ---- */
+  .heatmap-scroll{ overflow-x:auto; padding-bottom:4px }
+  .heatmap{ min-width:289px; width:100%; height:auto; display:block }
+  .hm-legend{ display:flex; align-items:center; gap:5px; justify-content:flex-end; font-size:.72rem; color:var(--ink-3); margin-top:6px }
+  .hm-legend i{ display:inline-block; width:11px; height:11px; border-radius:3px }
+
+  /* ---- انتقال بین حساب‌ها ---- */
+  .transfer-sec{ margin-bottom:16px }
+  .transfer-h{ font-size:.78rem; font-weight:600; color:var(--ink-2); margin:0 0 8px }
+  .transfer-actions{ display:flex; gap:8px }
+  .transfer-actions .submit{ width:auto; flex:1; padding:10px 8px; margin-top:0; font-size:.85rem }
+  .transfer-who{ display:inline-block; background:var(--rule-soft); border-radius:999px; padding:2px 10px; font-size:.78rem; color:var(--ink-2) }
+  textarea{
+    width:100%; min-height:86px; padding:10px;
+    font-family:ui-monospace,Consolas,monospace; font-size:.72rem; line-height:1.6;
+    color:var(--ink); background:var(--panel);
+    border:1px solid var(--rule); border-radius:8px;
+    direction:ltr; text-align:left; resize:vertical; word-break:break-all;
+  }
+  textarea:focus-visible{ outline:2px solid var(--line); outline-offset:1px }
 
   /* ---- مودال ---- */
   .modal-backdrop{
@@ -289,6 +347,10 @@
       <button type="button" class="menu-btn" id="menuBtn" aria-label="منو" aria-expanded="false">⋮</button>
       <div class="menu-dropdown" id="menuDropdown" hidden>
         <button type="button" id="menuThemeBtn">🌙 حالت شب</button>
+        <button type="button" id="menuGoalBtn">🎯 هدف روزانه</button>
+        <button type="button" id="menuExamBtn">🗓 تاریخ کنکور</button>
+        <button type="button" id="menuBackupBtn">💾 پشتیبان‌گیری داده‌ها</button>
+        <button type="button" id="menuTransferBtn">📤 انتقال بین حساب‌ها</button>
         <button type="button" id="menuAuthBtn">ورود / ثبت‌نام</button>
         <button type="button" id="menuAboutBtn">دربارهٔ سایت</button>
       </div>
@@ -310,6 +372,25 @@
     <div class="card countdown-card">
       <div class="countdown-days" id="countdownDays">—</div>
       <div class="countdown-label">روز تا کنکور</div>
+      <div class="countdown-date" id="countdownDate"></div>
+    </div>
+
+    <div class="card" id="timerCard">
+      <div class="tile-head">
+        <span class="tile-title">⏱ تایمر تمرکز</span>
+      </div>
+      <div class="timer-time" id="timerTime">۰۰:۰۰</div>
+      <div class="timer-chips" id="timerChips">
+        <button type="button" data-min="25">۲۵ دقیقه</button>
+        <button type="button" data-min="45">۴۵ دقیقه</button>
+        <button type="button" data-min="90">۹۰ دقیقه</button>
+        <button type="button" data-min="0">آزاد</button>
+      </div>
+      <div class="timer-actions">
+        <button type="button" class="submit" id="timerStartBtn">شروع</button>
+        <button type="button" class="submit" id="timerFinishBtn" style="background:var(--up)" hidden>پایان و ثبت</button>
+      </div>
+      <p class="timer-status" id="timerStatus">مدت را انتخاب کن و شروع کن؛ موقع پایان، به مطالعهٔ امروز اضافه می‌شود.</p>
     </div>
 
     <button type="button" class="card tile" id="tileStudy">
@@ -352,6 +433,11 @@
         <span class="delta" id="delta"></span>
       </div>
 
+      <div class="goal-wrap">
+        <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
+        <p class="goal-text" id="goalText"></p>
+      </div>
+
       <form id="studyForm">
         <fieldset>
           <div class="row r3">
@@ -382,6 +468,16 @@
         <svg class="chart" id="hoursChart" viewBox="0 0 360 200" role="img" aria-label="نمودار ساعت مطالعه"></svg>
         <div class="chart-tip" id="hoursChartTip"></div>
       </div>
+    </section>
+
+    <section>
+      <h2>نقشهٔ حرارتی مطالعه</h2>
+      <div class="heatmap-scroll">
+        <svg class="heatmap" id="heatmapSvg" viewBox="0 0 289 136" role="img" aria-label="نقشهٔ حرارتی ساعت مطالعه در هفده هفتهٔ اخیر"></svg>
+      </div>
+      <div class="hm-legend">کمتر
+        <i style="background:var(--hm0)"></i><i style="background:var(--hm1)"></i><i style="background:var(--hm2)"></i><i style="background:var(--hm3)"></i><i style="background:var(--hm4)"></i>
+        بیشتر</div>
     </section>
 
     <section>
@@ -555,6 +651,50 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="backupBackdrop" hidden>
+  <div class="modal">
+    <button type="button" class="modal-close" id="backupClose" aria-label="بستن">×</button>
+    <h2 style="margin-top:0">💾 پشتیبان‌گیری داده‌ها</h2>
+    <p style="font-size:.82rem;color:var(--ink-2);margin:0 0 14px;line-height:1.9">
+      داده‌ها فقط روی همین مرورگر ذخیره می‌شوند. با یک فایل پشتیبان، اگر مرورگر پاک شد یا دستگاه عوض کردی، همه‌چیز (ساعت‌ها، تست‌ها، برنامه‌ها و حساب) برمی‌گردد.</p>
+    <button type="button" class="submit" id="backupExportBtn">دانلود فایل پشتیبان</button>
+    <button type="button" class="submit" id="backupImportBtn"
+      style="background:var(--panel);color:var(--ink);border:1px solid var(--rule);margin-top:10px">بازیابی از فایل پشتیبان</button>
+    <input type="file" id="backupFile" accept="application/json,.json" hidden>
+    <p class="msg" id="backupMsg"></p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="transferBackdrop" hidden>
+  <div class="modal">
+    <button type="button" class="modal-close" id="transferClose" aria-label="بستن">×</button>
+    <h2 style="margin-top:0">📤 انتقال بین حساب‌ها</h2>
+    <p style="font-size:.8rem;color:var(--ink-2);margin:0 0 10px;line-height:1.9">
+      ساعت مطالعه و پارت‌های تستِ حساب فعلی را خروجی بگیر و در هر دستگاه یا حساب دیگری وارد کن. برنامه‌های مشاوره و خود حساب‌ها منتقل نمی‌شوند.</p>
+    <p style="font-size:.78rem;margin:0 0 14px">حساب فعلی: <span class="transfer-who" id="transferWho">—</span></p>
+
+    <div class="transfer-sec">
+      <p class="transfer-h">۱) خروجی گرفتن از این حساب</p>
+      <div class="transfer-actions">
+        <button type="button" class="submit" id="transferFileBtn">دانلود فایل</button>
+        <button type="button" class="submit" id="transferCopyBtn" style="background:var(--panel);color:var(--ink);border:1px solid var(--rule)">کپی کد متنی</button>
+      </div>
+    </div>
+
+    <div class="transfer-sec">
+      <p class="transfer-h">۲) وارد کردن به همین حساب</p>
+      <div class="transfer-actions" style="margin-bottom:10px">
+        <button type="button" class="submit" id="transferPickBtn" style="background:var(--panel);color:var(--ink);border:1px solid var(--rule)">انتخاب فایل خروجی…</button>
+      </div>
+      <textarea id="transferCode" placeholder="یا کد انتقال (با STT شروع می‌شود) را اینجا بچسبان…"></textarea>
+      <button type="button" class="submit" id="transferImportBtn" style="margin-top:10px">وارد کردن</button>
+    </div>
+
+    <input type="file" id="transferFileInput" accept="application/json,.json" hidden>
+    <p class="msg" id="transferMsg"></p>
+  </div>
+</div>
+
 <div class="calc-widget" id="calcWidget">
   <button type="button" class="calc-fab" id="calcToggle" aria-label="ماشین‌حساب" aria-expanded="false">🧮</button>
   <div class="calc-panel" id="calcPanel">
@@ -646,6 +786,7 @@ function toNum(str){
   return s===""?NaN:Number(s);
 }
 const round1=n=>Math.round(n*10)/10;
+const round2=n=>Math.round(n*100)/100;
 
 /* ===================== ذخیره‌سازی ===================== */
 const HK_BASE="study-hours-v2", TK_BASE="study-tests-v1", ACTIVE_USER_KEY="study-active-user";
@@ -879,7 +1020,7 @@ function renderStudyList(){
     li.appendChild(b); studyList.appendChild(li);
   });
 }
-function renderStudy(){ renderToday(); renderHoursChart(); renderStudyStats(); renderStudyList(); }
+function renderStudy(){ renderToday(); renderGoal(); renderHoursChart(); renderHeatmap(); renderStudyStats(); renderStudyList(); }
 
 studyForm.addEventListener("submit",e=>{
   e.preventDefault();
@@ -1328,12 +1469,18 @@ function drawSpark(svg,values,color){
 }
 
 /* ===================== شمارش‌معکوس کنکور ===================== */
-const EXAM_DATE=new Date(2027,5,30); // ۹ تیر ۱۴۰۶ / ۳۰ ژوئن ۲۰۲۷
+const EXAM_DATE_FALLBACK=new Date(2027,5,30); // ۹ تیر ۱۴۰۶ / ۳۰ ژوئن ۲۰۲۷
+const EXAM_KEY="study-exam-date";
+function getExamISO(){ try{ const s=localStorage.getItem(EXAM_KEY); if(s&&/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; }catch(e){} return null; }
 function renderCountdown(){
+  const iso=getExamISO();
+  let target=EXAM_DATE_FALLBACK;
+  if(iso){ const [y,m,d]=iso.split("-").map(Number); target=new Date(y,m-1,d); }
   const now=new Date();
   const startOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const diff=Math.ceil((EXAM_DATE-startOfToday)/86400000);
+  const diff=Math.ceil((target-startOfToday)/86400000);
   countdownDays.textContent = diff>0 ? fa(diff) : (diff===0 ? "امروزه!" : "۰");
+  countdownDate.textContent = "تاریخ کنکور: "+jLong(iso||isoOf(2027,6,30));
 }
 
 /* ===================== صفحهٔ خانه ===================== */
@@ -1400,6 +1547,348 @@ menuThemeBtn.addEventListener("click",e=>{
   updateThemeBtn();
 });
 applyStoredTheme();
+
+/* ===================== هدف روزانه ===================== */
+const GOAL_KEY="study-goal";
+function getGoal(){
+  try{ const v=toNum(localStorage.getItem(GOAL_KEY)); if(!isNaN(v)&&v>0&&v<=24) return v; }catch(e){}
+  return 6;
+}
+function renderGoal(){
+  const goal=getGoal(), t=hours[todayISO()]??0;
+  const pct=Math.min(100,Math.round(t/goal*100));
+  goalFill.style.width=pct+"%";
+  const done=t>=goal&&t>0;
+  goalFill.classList.toggle("done",done);
+  goalText.textContent = done
+    ? `هدف امروز کامل شد! ${fa(round1(t))} ساعت (${fa(pct)}٪) 🎉`
+    : `${fa(round1(t))} از ${fa(goal)} ساعت امروز — ${fa(pct)}٪`;
+}
+
+/* ===================== نقشهٔ حرارتی مطالعه ===================== */
+function addDaysISO(iso,n){
+  const [y,m,d]=iso.split("-").map(Number);
+  const dt=new Date(y,m-1,d); dt.setDate(dt.getDate()+n);
+  return isoOf(dt.getFullYear(),dt.getMonth()+1,dt.getDate());
+}
+const HM_LEVELS=["var(--hm0)","var(--hm1)","var(--hm2)","var(--hm3)","var(--hm4)"];
+function hmLevel(v){ return v==null||v<=0 ? 0 : v<2 ? 1 : v<4 ? 2 : v<6 ? 3 : 4; }
+function renderHeatmap(){
+  const svg=heatmapSvg; svg.innerHTML="";
+  const NS="http://www.w3.org/2000/svg";
+  const mk=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+  const CW=17, TOP=16, NW=17;
+  const today=todayISO();
+  const cur=weekStartISO(today);
+  let lastMonth=null;
+  for(let w=0;w<NW;w++){
+    const ws=addDaysISO(cur,-(NW-1-w)*7);
+    const x=(NW-1-w)*CW;
+    const j=isoToJ(ws);
+    if(j.jm!==lastMonth){
+      lastMonth=j.jm;
+      const t=mk("text",{x:x+8,y:10,"font-size":"8","text-anchor":"middle",fill:"var(--ink-3)"});
+      t.textContent=J_MONTHS[j.jm-1].slice(0,3); svg.appendChild(t);
+    }
+    for(let r=0;r<7;r++){
+      const iso=addDaysISO(ws,r);
+      if(iso>today) continue;
+      const v=hours[iso];
+      const rect=mk("rect",{x,y:TOP+r*CW,width:CW-3,height:CW-3,rx:3.5,fill:HM_LEVELS[hmLevel(v)]});
+      const tt=document.createElementNS(NS,"title");
+      tt.textContent=`${jLong(iso)} — ${v?fa(v)+" ساعت":"ثبت نشده"}`;
+      rect.appendChild(tt);
+      svg.appendChild(rect);
+    }
+  }
+}
+
+/* ===================== تایمر تمرکز ===================== */
+(function(){
+  let presetMin=25, baseSec=0, running=false, timerInt=null, resumeStamp=0;
+  const chips=[...document.querySelectorAll("#timerChips button")];
+
+  // شمارش بر پایهٔ ساعت سیستم؛ حتی وقتی مرورگر تایمر تب پس‌زمینه را کند می‌کند، زمان دقیق می‌ماند
+  function elapsedSec(){ return baseSec + (running ? Math.floor((Date.now()-resumeStamp)/1000) : 0); }
+  function fmt(){
+    const s=elapsedSec();
+    const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    return h>0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  }
+  function draw(){ timerTime.textContent=fa(fmt()); }
+  function setStatus(t){ timerStatus.textContent=t; }
+
+  function selectChip(min){
+    if(running) return;
+    presetMin=min;
+    chips.forEach(b=>b.classList.toggle("on",+b.dataset.min===min));
+    setStatus(min===0
+      ? "حالت آزاد: هر چقدر خواستی، بعد «پایان و ثبت» بزن."
+      : `مدت را انتخاب کن و شروع کن؛ رسیدن به ${fa(min)} دقیقه، خودکار ثبت می‌شود.`);
+  }
+  chips.forEach(b=>b.addEventListener("click",()=>selectChip(+b.dataset.min)));
+  selectChip(25);
+
+  function start(){
+    running=true;
+    resumeStamp=Date.now();
+    timerStartBtn.textContent="توقف";
+    timerFinishBtn.hidden=false;
+    setStatus("در حال شمارش… تایمر حتی با عوض‌کردن تب هم ادامه دارد.");
+    timerInt=setInterval(()=>{
+      draw();
+      if(presetMin>0 && elapsedSec()>=presetMin*60) finish(true);
+    },1000);
+  }
+  function pause(){
+    baseSec=elapsedSec(); running=false; clearInterval(timerInt);
+    timerStartBtn.textContent="ادامه";
+    setStatus("متوقف شد — می‌تونی ادامه بدی یا «پایان و ثبت» بزنی.");
+  }
+  function finish(auto){
+    const minutes=Math.floor(elapsedSec()/60);
+    baseSec=0; running=false; clearInterval(timerInt);
+    timerStartBtn.textContent="شروع";
+    timerFinishBtn.hidden=true;
+    draw();
+    if(minutes<1){ setStatus("کمتر از یک دقیقه بود — چیزی ثبت نشد."); return; }
+    const iso=todayISO();
+    hours[iso]=round2((hours[iso]??0)+minutes/60);
+    const ok=saveHours();
+    renderStudy(); renderHomeTiles();
+    setStatus(ok
+      ? `${fa(minutes)} دقیقهٔ مطالعه به امروز اضافه شد. آفرین! 👏`
+      : "ثبت شد، اما مرورگر نتوانست ذخیره‌اش کند.");
+  }
+  timerStartBtn.addEventListener("click",()=>{ running?pause():start(); });
+  timerFinishBtn.addEventListener("click",()=>finish(false));
+})();
+
+/* ===================== منو: هدف، تاریخ کنکور، پشتیبان‌گیری ===================== */
+(function(){
+  const toLatin=s=>String(s).replace(/[۰-۹]/g,c=>FA_DIGITS.indexOf(c)).replace(/[٠-٩]/g,c=>AR_DIGITS.indexOf(c));
+
+  menuGoalBtn.addEventListener("click",e=>{
+    e.stopPropagation(); menuDropdown.hidden=true;
+    const inp=prompt("هدف روزانهٔ مطالعه (ساعت):",String(getGoal()));
+    if(inp===null) return;
+    const v=toNum(inp);
+    if(isNaN(v)||v<=0||v>24){ alert("عددی بین ۰٫۵ تا ۲۴ وارد کن."); return; }
+    try{ localStorage.setItem(GOAL_KEY,String(v)); }catch(err){}
+    renderGoal();
+  });
+
+  menuExamBtn.addEventListener("click",e=>{
+    e.stopPropagation(); menuDropdown.hidden=true;
+    const j=isoToJ(getExamISO()||isoOf(2027,6,30));
+    const inp=prompt("تاریخ کنکور (شمسی، مثلاً ۱۴۰۶/۴/۹):",`${j.jy}/${j.jm}/${j.jd}`);
+    if(inp===null) return;
+    const s=toLatin(String(inp).trim());
+    const m=s.match(/^(\d{4})\s*[/\-.]\s*(\d{1,2})\s*[/\-.]\s*(\d{1,2})$/);
+    if(!m){ alert("قالب درست نیست؛ مثلاً بنویس: ۱۴۰۶/۴/۹"); return; }
+    const jy=+m[1], jm=+m[2], jd=+m[3];
+    if(jy<1404||jy>1430||jm<1||jm>12||jd<1||jd>jDaysInMonth(jy,jm)){ alert("تاریخ معتبر نیست."); return; }
+    const g=j2g(jy,jm,jd);
+    try{ localStorage.setItem(EXAM_KEY,isoOf(g.gy,g.gm,g.gd)); }catch(err){}
+    renderCountdown();
+  });
+
+  /* ---- پشتیبان‌گیری ---- */
+  menuBackupBtn.addEventListener("click",e=>{
+    e.stopPropagation(); menuDropdown.hidden=true;
+    backupMsg.className="msg"; backupMsg.textContent="";
+    backupBackdrop.hidden=false;
+  });
+  backupClose.addEventListener("click",()=>backupBackdrop.hidden=true);
+  backupBackdrop.addEventListener("click",ev=>{ if(ev.target===backupBackdrop) backupBackdrop.hidden=true; });
+
+  backupExportBtn.addEventListener("click",()=>{
+    const dump={app:"study-tracker",version:2,exportedAt:new Date().toISOString(),data:{}};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k&&k.startsWith("study-")) dump.data[k]=localStorage.getItem(k);
+    }
+    const j=isoToJ(todayISO());
+    downloadText(`study-tracker-backup-${j.jy}-${pad(j.jm)}-${pad(j.jd)}.json`,JSON.stringify(dump,null,2));
+    backupMsg.className="msg";
+    backupMsg.textContent="فایل پشتیبان دانلود شد — جایی امن نگهش دار.";
+  });
+
+  backupImportBtn.addEventListener("click",()=>backupFile.click());
+  backupFile.addEventListener("change",()=>{
+    const f=backupFile.files&&backupFile.files[0];
+    if(!f) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      let dump;
+      try{ dump=JSON.parse(reader.result); }
+      catch(err){ backupMsg.className="msg err"; backupMsg.textContent="فایل معتبر نیست (JSON نامعتبر)."; return; }
+      if(!dump||typeof dump!=="object"||dump.app!=="study-tracker"||!dump.data||typeof dump.data!=="object"){
+        backupMsg.className="msg err"; backupMsg.textContent="این فایل پشتیبانِ «دفتر مطالعه» نیست."; return;
+      }
+      const keys=Object.keys(dump.data);
+      if(!keys.length){ backupMsg.className="msg err"; backupMsg.textContent="فایل پشتیبان خالی است."; return; }
+      const ok=confirm(`${fa(keys.length)} بخش از داده‌ها بازمی‌گردد و داده‌های فعلی همین مرورگر با آن عوض می‌شود. ادامه؟`);
+      if(!ok) return;
+      keys.forEach(k=>{ try{ localStorage.setItem(k,String(dump.data[k])); }catch(err){} });
+      location.reload();
+    };
+    reader.readAsText(f);
+    backupFile.value="";
+  });
+})();
+
+/* ===================== انتقال داده بین حساب‌ها ===================== */
+(function(){
+  const PREFIX="STT:";
+  function bytesToB64(bytes){
+    let bin=""; const CH=0x8000;
+    for(let i=0;i<bytes.length;i+=CH) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+    return btoa(bin);
+  }
+  function b64ToBytes(b64){
+    const bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function whoLabel(){
+    const u=activeUser();
+    if(!u) return "مهمان";
+    const acc=getAccounts()[u];
+    return (acc&&acc.display)||u;
+  }
+
+  function buildTransfer(){
+    return {
+      app:"study-tracker", kind:"account-transfer", version:1,
+      exportedAt:new Date().toISOString(),
+      from:activeUser()||"guest",
+      hours:JSON.parse(JSON.stringify(hours)),
+      tests:JSON.parse(JSON.stringify(tests))
+    };
+  }
+
+  function parseTransfer(raw){
+    let s=String(raw).trim(), obj;
+    if(s.startsWith(PREFIX)){
+      s=s.slice(PREFIX.length).replace(/\s+/g,"");
+      obj=JSON.parse(new TextDecoder().decode(b64ToBytes(s)));
+    }else{
+      obj=JSON.parse(s);
+    }
+    if(!obj||typeof obj!=="object"||obj.app!=="study-tracker"||obj.kind!=="account-transfer")
+      throw new Error("not-transfer");
+    const hoursIn={};
+    for(const k in (obj.hours||{})){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+      const v=Number(obj.hours[k]);
+      if(!isFinite(v)||v<0||v>24) continue;
+      hoursIn[k]=round2(v);
+    }
+    const seen=new Set(), testsIn=[];
+    (Array.isArray(obj.tests)?obj.tests:[]).forEach(t=>{
+      if(!t||typeof t!=="object") return;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date||""))) return;
+      const c=Number(t.count);
+      if(!isFinite(c)||c<=0) return;
+      const rec={...t, count:c, date:String(t.date)};
+      if(!rec.id) rec.id=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+      if(rec.mode==="percent"){
+        rec.percent=Math.max(-100,Math.min(100,Number(rec.percent)||0));
+      }else{
+        rec.mode="count";
+        rec.correct=Math.max(0,Number(rec.correct)||0);
+        rec.wrong=Math.max(0,Number(rec.wrong)||0);
+        rec.blank=Math.max(0,Number(rec.blank)||0);
+      }
+      rec.minutes=isFinite(Number(rec.minutes))&&Number(rec.minutes)>0?Number(rec.minutes):0;
+      if(seen.has(rec.id)) return;
+      seen.add(rec.id);
+      testsIn.push(rec);
+    });
+    return {hoursIn, testsIn, from:String(obj.from||"")};
+  }
+
+  function applyTransfer(data){
+    const nD=Object.keys(data.hoursIn).length, nT=data.testsIn.length;
+    if(!nD&&!nT){
+      transferMsg.className="msg err";
+      transferMsg.textContent="داخل این فایل/کد داده‌ای برای انتقال نبود.";
+      return;
+    }
+    const existing=new Set(tests.map(t=>t.id));
+    const newTests=data.testsIn.filter(t=>!existing.has(t.id));
+    const ok=confirm(
+      `از «${data.from||"حساب دیگر"}»: ${fa(nD)} روز مطالعه و ${fa(nT)} پارت تست وارد می‌شود.\n`+
+      `روزهای هم‌نام با داده‌های فعلی، با دادهٔ فایل جایگزین می‌شوند و ${fa(newTests.length)} پارت تازه اضافه می‌شود. ادامه؟`
+    );
+    if(!ok) return;
+    hours={...hours, ...data.hoursIn};
+    tests=tests.concat(newTests);
+    const sH=saveHours(), sT=saveTests();
+    renderStudy(); renderTests(); renderHomeTiles();
+    transferMsg.className="msg";
+    transferMsg.textContent=
+      `${fa(nD)} روز مطالعه و ${fa(newTests.length)} پارت تست به حساب «${whoLabel()}» وارد شد.`+
+      (newTests.length===0&&nT>0 ? " (این تست‌ها قبلاً وارد شده بودند)" : "")+
+      (!sH||!sT ? " — اما مرورگر اجازهٔ ذخیره‌سازی نداد!" : "");
+  }
+
+  menuTransferBtn.addEventListener("click",e=>{
+    e.stopPropagation(); menuDropdown.hidden=true;
+    transferWho.textContent=whoLabel();
+    transferMsg.className="msg"; transferMsg.textContent="";
+    transferCode.value="";
+    transferBackdrop.hidden=false;
+  });
+  transferClose.addEventListener("click",()=>transferBackdrop.hidden=true);
+  transferBackdrop.addEventListener("click",ev=>{ if(ev.target===transferBackdrop) transferBackdrop.hidden=true; });
+
+  transferFileBtn.addEventListener("click",()=>{
+    const j=isoToJ(todayISO());
+    downloadText(`study-tracker-transfer-${whoLabel()}-${j.jy}-${pad(j.jm)}-${pad(j.jd)}.json`,JSON.stringify(buildTransfer(),null,2));
+    transferMsg.className="msg";
+    transferMsg.textContent="فایل خروجی دانلود شد — در حساب مقصد همین مودال را باز کن و فایل را انتخاب کن.";
+  });
+
+  transferCopyBtn.addEventListener("click",()=>{
+    const code=PREFIX+bytesToB64(new TextEncoder().encode(JSON.stringify(buildTransfer())));
+    transferCode.value=code;
+    const done=()=>{ transferMsg.className="msg"; transferMsg.textContent="کد کپی شد — به دستگاه یا حساب مقصد بفرست و آنجا بچسبان."; };
+    const fallback=()=>{ transferMsg.className="msg"; transferMsg.textContent="کد در کادر پایین است؛ با راست‌کلیک یا نگه‌داشتن انگشت کپی کن."; };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done,fallback);
+    }else fallback();
+  });
+
+  transferPickBtn.addEventListener("click",()=>transferFileInput.click());
+  transferFileInput.addEventListener("change",()=>{
+    const f=transferFileInput.files&&transferFileInput.files[0];
+    if(!f) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{ applyTransfer(parseTransfer(reader.result)); }
+      catch(err){
+        transferMsg.className="msg err";
+        transferMsg.textContent="فایل معتبر نیست — این خروجی «دفتر مطالعه» نیست.";
+      }
+    };
+    reader.readAsText(f);
+    transferFileInput.value="";
+  });
+
+  transferImportBtn.addEventListener("click",()=>{
+    const raw=transferCode.value;
+    if(!raw.trim()){
+      transferMsg.className="msg err"; transferMsg.textContent="اول کد را در کادر بچسبان یا فایل را انتخاب کن."; return;
+    }
+    try{ applyTransfer(parseTransfer(raw)); }
+    catch(err){
+      transferMsg.className="msg err";
+      transferMsg.textContent="کد معتبر نیست؛ کد را کامل و بدون تغییر بچسبان.";
+    }
+  });
+})();
 
 /* ===================== جملهٔ انگیزشی تصادفی ===================== */
 const MOTIVATION_QUOTES=[
